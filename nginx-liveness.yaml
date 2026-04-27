@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-liveness
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: nginx-probe
+  template:
+    metadata:
+      labels:
+        app: nginx-probe
+    spec:
+      containers:
+      - name: nginx
+        image: nginx
+        # Modifica o processo de inicialização para criar um arquivo de controle falso
+        command: ["/bin/sh", "-c", "touch /tmp/healthy; nginx -g 'daemon off;'"]
+        # Configura o Liveness Probe para testar a existência do arquivo
+        livenessProbe:
+          exec:
+            command:
+            - cat
+            - /tmp/healthy
+          initialDelaySeconds: 5
+          periodSeconds: 5
