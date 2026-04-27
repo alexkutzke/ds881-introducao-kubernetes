@@ -43,3 +43,7 @@ for i in {1..10}; do curl -s http://localhost:8080; done
 
 ### 5. Análise do Resultado
 A saída exibirá uma lista de nomes dos Pods. Você notará que o Service do Kubernetes interceptou as chamadas e distribuiu as conexões de forma alternada entre os três diferentes Workers em execução no cluster.
+
+## Outros testes
+
+Faça testes com os deployments `podinfo-lb.yaml` e `api-blocking`.
